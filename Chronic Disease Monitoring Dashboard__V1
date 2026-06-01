@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chronic Disease Monitoring Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:100%;
+    max-width:400px;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#2c3e50;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    background:#3498db;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+p{
+    text-align:center;
+    margin-top:15px;
+}
+
+a{
+    color:#3498db;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+.hidden{
+    display:none;
+}
+
+.home{
+    width:90%;
+    max-width:800px;
+    text-align:center;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    color:#2c3e50;
+    margin-bottom:10px;
+}
+
+#welcome{
+    margin-top:15px;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="container" id="loginPage">
+
+    <h2>Login</h2>
+
+    <input type="email" id="loginEmail" placeholder="Email">
+
+    <input type="password" id="loginPassword" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p>
+        Don't have an account?
+        <a onclick="showSignup()">Sign Up</a>
+    </p>
+
+</div>
+
+<!-- SIGNUP PAGE -->
+<div class="container hidden" id="signupPage">
+
+    <h2>Create Account</h2>
+
+    <input type="text" id="signupName" placeholder="Full Name">
+
+    <input type="email" id="signupEmail" placeholder="Email">
+
+    <input type="password" id="signupPassword" placeholder="Password">
+
+    <button onclick="signup()">Sign Up</button>
+
+    <p>
+        Already have an account?
+        <a onclick="showLogin()">Login</a>
+    </p>
+
+</div>
+
+<!-- HOME PAGE -->
+<div class="home hidden" id="homePage">
+
+    <h1>Chronic Disease Monitoring Dashboard</h1>
+
+    <p id="welcome"></p>
+
+    <div class="card">
+        <h3>Patient Monitoring</h3>
+        <p>
+            Track Blood Pressure, Blood Sugar, Heart Rate,
+            Weight and Medication Schedule.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Health Insights</h3>
+        <p>
+            Visualize patient health trends and monitor
+            chronic diseases effectively.
+        </p>
+    </div>
+
+    <button style="max-width:200px;" onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+<script>
+
+function showSignup(){
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("signupPage").classList.remove("hidden");
+}
+
+function showLogin(){
+    document.getElementById("signupPage").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+}
+
+function signup(){
+
+    let name = document.getElementById("signupName").value;
+    let email = document.getElementById("signupEmail").value;
+    let password = document.getElementById("signupPassword").value;
+
+    if(name === "" || email === "" || password === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let user = {
+        name:name,
+        email:email,
+        password:password
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Account Created Successfully!");
+
+    showLogin();
+}
+
+function login(){
+
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if(user &&
+       email === user.email &&
+       password === user.password){
+
+        document.getElementById("loginPage").classList.add("hidden");
+
+        document.getElementById("homePage").classList.remove("hidden");
+
+        document.getElementById("welcome").innerHTML =
+        "Welcome, <b>" + user.name + "</b>";
+
+    }
+    else{
+        alert("Invalid Email or Password");
+    }
+}
+
+function logout(){
+
+    document.getElementById("homePage").classList.add("hidden");
+
+    document.getElementById("loginPage").classList.remove("hidden");
+
+    document.getElementById("loginEmail").value = "";
+    document.getElementById("loginPassword").value = "";
+}
+
+</script>
+
+</body>
+</html>
