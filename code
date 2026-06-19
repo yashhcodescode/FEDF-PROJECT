@@ -1,1807 +1,697 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c0 2 2 3 6 3s6-1 6-3v-5'/%3E%3C/svg%3E" />
-  <title>EduGate | Premium Student Admission Portal</title>
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    /* --- CSS Variables & Global Tokens --- */
-    :root {
-      --bg-main: #0b0f19;
-      --bg-card: rgba(17, 24, 39, 0.7);
-      --bg-card-hover: rgba(31, 41, 55, 0.8);
-      --bg-solid-card: #111827;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --primary-glow: rgba(99, 102, 241, 0.25);
-      --secondary: #06b6d4;
-      --secondary-glow: rgba(6, 182, 212, 0.25);
-      --text-primary: #f3f4f6;
-      --text-secondary: #9ca3af;
-      --text-muted: #6b7280;
-      --success: #10b981;
-      --success-glow: rgba(16, 185, 129, 0.2);
-      --warning: #f59e0b;
-      --warning-glow: rgba(245, 158, 11, 0.2);
-      --danger: #ef4444;
-      --danger-glow: rgba(239, 68, 68, 0.2);
-      
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 24px;
-      --radius-pill: 9999px;
-      
-      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
-      --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      
-      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* --- Utilities --- */
-    .glass-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-md);
-      transition: border var(--transition), box-shadow var(--transition);
-    }
-
-    .glass-card:hover {
-      border-color: rgba(99, 102, 241, 0.2);
-      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.5), 0 0 15px rgba(99, 102, 241, 0.1);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 12px 24px;
-      border-radius: var(--radius-md);
-      border: none;
-      cursor: pointer;
-      transition: all var(--transition);
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-      color: #fff;
-      box-shadow: 0 4px 14px var(--primary-glow);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      transform: translateY(-2px);
-    }
-
-    .btn-sm {
-      padding: 8px 16px;
-      font-size: 0.85rem;
-      border-radius: var(--radius-sm);
-    }
-
-    /* --- Form Controls --- */
-    .form-group {
-      margin-bottom: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .form-label {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .form-input, .form-select, .form-textarea {
-      font-family: inherit;
-      font-size: 0.95rem;
-      padding: 12px 16px;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1.5px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      color: var(--text-primary);
-      outline: none;
-      transition: all var(--transition);
-    }
-
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-glow);
-    }
-
-    /* --- Structure --- */
-    .navbar-container {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11, 15, 25, 0.8);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .navbar {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.4rem;
-      font-weight: 800;
-      cursor: pointer;
-      background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
-    }
-
-    .nav-link {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: color var(--transition);
-      cursor: pointer;
-    }
-
-    .nav-link:hover, .nav-link.active {
-      color: var(--primary);
-    }
-
-    .app-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 40px 24px;
-      flex: 1;
-      width: 100%;
-    }
-
-    /* --- Pages --- */
-    .page-view {
-      display: none;
-      animation: slideIn 0.4s ease-out forwards;
-    }
-
-    .page-view.active {
-      display: block;
-    }
-
-    /* --- Home Page Hero --- */
-    .hero-sec {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 48px;
-      padding: 60px 0 100px 0;
-    }
-
-    .hero-content {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .hero-tag {
-      align-self: flex-start;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--secondary);
-      background: var(--secondary-glow);
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-    }
-
-    .hero-title {
-      font-size: 3.5rem;
-      line-height: 1.15;
-      color: white;
-    }
-
-    .hero-title span {
-      background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-desc {
-      font-size: 1.1rem;
-      color: var(--text-secondary);
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-    }
-
-    .hero-visual {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .visual-glow {
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
-      filter: blur(40px);
-    }
-
-    .visual-card {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      padding: 24px;
-      background: rgba(17, 24, 39, 0.6);
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    /* --- Features section --- */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      margin: 80px 0;
-    }
-
-    .feature-card {
-      padding: 32px;
-    }
-
-    /* --- Auth Forms --- */
-    .auth-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 60vh;
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 440px;
-      padding: 40px;
-    }
-
-    .auth-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .auth-header span {
-      color: var(--primary);
-      cursor: pointer;
-    }
-
-    .auth-header span:hover {
-      text-decoration: underline;
-    }
-
-    /* --- Dashboard and Wizard --- */
-    .form-steps-nav {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 32px;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 16px;
-    }
-
-    .form-step-tab {
-      color: var(--text-muted);
-      font-weight: 500;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .form-step-tab.active {
-      color: var(--primary);
-    }
-
-    .form-step-tab.completed {
-      color: var(--success);
-    }
-
-    .wizard-step {
-      display: none;
-    }
-
-    .wizard-step.active {
-      display: block;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .form-full-width {
-      grid-column: span 2;
-    }
-
-    /* Timeline tracker */
-    .status-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      position: relative;
-      padding-left: 20px;
-      margin-top: 24px;
-    }
-
-    .status-timeline::before {
-      content: '';
-      position: absolute;
-      left: 4px;
-      top: 8px;
-      bottom: 8px;
-      width: 2px;
-      background: var(--border-color);
-    }
-
-    .status-time-step {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .status-time-node {
-      position: absolute;
-      left: -20px;
-      top: 6px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--bg-solid-card);
-      border: 2px solid var(--border-color);
-    }
-
-    .status-time-step.completed .status-time-node {
-      background: var(--primary);
-      border-color: var(--primary);
-      box-shadow: 0 0 8px var(--primary-glow);
-    }
-
-    .status-time-step.completed .status-time-title {
-      color: white;
-    }
-
-    .status-time-title {
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .status-time-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Dropzone */
-    .file-dropzone {
-      border: 2.5px dashed var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 40px;
-      text-align: center;
-      cursor: pointer;
-      background: rgba(0, 0, 0, 0.1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .file-dropzone:hover {
-      border-color: var(--primary);
-      background: var(--primary-glow);
-    }
-
-    .file-dropzone-icon {
-      font-size: 2.5rem;
-      color: var(--text-muted);
-    }
-
-    .file-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 16px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      margin-top: 10px;
-    }
-
-    /* Review section details */
-    .review-grid-data {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-    }
-
-    .review-item-box {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .review-item-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    /* Modal Overlay */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0,0,0,0.85);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    /* Table styling for Admin dashboard */
-    .admin-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      margin-top: 16px;
-    }
-
-    .admin-table th, .admin-table td {
-      padding: 16px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .admin-table th {
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .status-Applied { background: var(--primary-glow); color: var(--primary); }
-    .status-Reviewing { background: var(--warning-glow); color: var(--warning); }
-    .status-Approved { background: var(--success-glow); color: var(--success); }
-    .status-Rejected { background: var(--danger-glow); color: var(--danger); }
-
-    /* User Profile dropdown styling */
-    .profile-trigger {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .profile-dropdown {
-      display: none;
-      position: absolute;
-      top: 48px;
-      right: 0;
-      width: 180px;
-      padding: 8px;
-      z-index: 50;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .profile-dropdown.active {
-      display: flex;
-    }
-
-    /* Footer */
-    .footer-container {
-      background: #070a12;
-      border-top: 1px solid var(--border-color);
-      padding: 60px 24px 30px 24px;
-      margin-top: auto;
-    }
-
-    .footer {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.5fr repeat(3, 1fr);
-      gap: 40px;
-    }
-
-    .footer-bottom {
-      grid-column: span 4;
-      border-top: 1px solid var(--border-color);
-      padding-top: 30px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 20px;
-    }
-
-    @media (max-width: 768px) {
-      .hero-sec {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .hero-tag {
-        align-self: center;
-      }
-      .hero-buttons {
-        justify-content: center;
-      }
-      .footer {
-        grid-template-columns: 1fr;
-      }
-      .footer-bottom {
-        grid-column: span 1;
-        flex-direction: column;
-        gap: 12px;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<title>Student Admission Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- React + ReactDOM (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
+<!-- Babel lets us write JSX directly in the browser, no build step needed -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+
+<style>
+  /* -------------------- CSS -------------------- */
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f4f8;
+    color: #1f2937;
+  }
+
+  /* ---------- Navbar ---------- */
+  .navbar {
+    background: #1d4ed8;
+    color: white;
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .navbar .brand {
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .navbar .nav-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: #dbeafe;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .nav-btn:hover { background: rgba(255,255,255,0.12); }
+
+  .nav-btn.active {
+    background: white;
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+
+  .nav-btn.logout {
+    color: #fecaca;
+  }
+
+  /* ---------- Layout ---------- */
+  .container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+
+  .center-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    padding: 20px;
+  }
+
+  .auth-card {
+    background: white;
+    border-radius: 12px;
+    padding: 35px 30px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .auth-card h2 {
+    margin-top: 0;
+    color: #1d4ed8;
+    text-align: center;
+  }
+
+  .auth-sub {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+  }
+
+  .card h2 {
+    margin-top: 0;
+    color: #1d4ed8;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 10px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .full-width { grid-column: 1 / -1; }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+  }
+
+  .error-text {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .btn {
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .btn:hover { background: #1e40af; }
+
+  .btn-danger {
+    background: #dc2626;
+    padding: 6px 12px;
+    font-size: 13px;
+    width: auto;
+  }
+
+  .btn-danger:hover { background: #b91c1c; }
+
+  .switch-text {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 16px;
+    color: #475569;
+  }
+
+  .switch-text a {
+    color: #1d4ed8;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+  }
+
+  th { background: #f1f5f9; color: #334155; }
+
+  .empty-msg {
+    text-align: center;
+    color: #94a3b8;
+    padding: 20px;
+  }
+
+  .badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .success-banner {
+    background: #dcfce7;
+    color: #166534;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+  }
+
+  .error-banner {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .stat-box {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .stat-box .num {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1d4ed8;
+  }
+
+  .stat-box .label {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- NAVIGATION HEADER -->
-  <nav class="navbar-container">
-    <div class="navbar">
-      <div class="logo" onclick="navigateTo('home')">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary)">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-          <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
-        </svg>
-        <span>EduGate</span>
+<div id="root"></div>
+
+<script type="text/babel">
+  /* -------------------- React App -------------------- */
+  const { useState } = React;
+
+  const emptyStudentForm = {
+    name: "", email: "", phone: "", course: "", dob: "", address: ""
+  };
+
+  const emptySignupForm = {
+    name: "", email: "", password: "", confirmPassword: ""
+  };
+
+  const emptyLoginForm = { email: "", password: "" };
+
+  /* ============== LOGIN PAGE ============== */
+  function LoginPage({ users, onLogin, goToSignup }) {
+    const [form, setForm] = useState(emptyLoginForm);
+    const [error, setError] = useState("");
+
+    function handleChange(e) {
+      setForm({ ...form, [e.target.name]: e.target.value });
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const match = users.find(
+        (u) => u.email === form.email && u.password === form.password
+      );
+      if (!match) {
+        setError("Invalid email or password. Please try again or sign up.");
+        return;
+      }
+      setError("");
+      onLogin(match);
+    }
+
+    return (
+      <div className="center-screen">
+        <div className="auth-card">
+          <h2>🎓 Welcome Back</h2>
+          <div className="auth-sub">Login to access the Admission Portal</div>
+
+          {error && <div className="error-banner">{error}</div>}
+
+          <form onSubmit={handleSubmit}>
+            <label>Email Address</label>
+            <input type="text" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" />
+
+            <label style={{ marginTop: "12px" }}>Password</label>
+            <input type="password" name="password" value={form.password} onChange={handleChange} placeholder="••••••••" />
+
+            <button type="submit" className="btn">Login</button>
+          </form>
+
+          <div className="switch-text">
+            Don't have an account? <a onClick={goToSignup}>Sign up</a>
+          </div>
+        </div>
       </div>
+    );
+  }
 
-      <ul class="nav-links">
-        <li class="nav-link active" id="link-home" onclick="navigateTo('home')">Home</li>
-        <li class="nav-link" id="link-portal" onclick="navigateTo('portal')">Admission Portal</li>
-        <li class="nav-link" id="link-admin" onclick="navigateTo('admin')" style="display: none;">Admin Panel</li>
-      </ul>
+  /* ============== SIGNUP PAGE ============== */
+  function SignupPage({ users, onSignup, goToLogin }) {
+    const [form, setForm] = useState(emptySignupForm);
+    const [errors, setErrors] = useState({});
 
-      <div class="nav-actions" id="nav-auth-actions"></div>
-    </div>
-  </nav>
+    function handleChange(e) {
+      setForm({ ...form, [e.target.name]: e.target.value });
+    }
 
-  <main class="app-container">
+    function validate() {
+      const newErrors = {};
+      if (!form.name.trim()) newErrors.name = "Name is required";
+      if (!form.email.trim()) {
+        newErrors.email = "Email is required";
+      } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+        newErrors.email = "Enter a valid email";
+      } else if (users.find((u) => u.email === form.email)) {
+        newErrors.email = "An account with this email already exists";
+      }
+      if (!form.password) {
+        newErrors.password = "Password is required";
+      } else if (form.password.length < 4) {
+        newErrors.password = "Password must be at least 4 characters";
+      }
+      if (form.confirmPassword !== form.password) {
+        newErrors.confirmPassword = "Passwords do not match";
+      }
+      setErrors(newErrors);
+      return Object.keys(newErrors).length === 0;
+    }
 
-    <!-- HOME PAGE -->
-    <div class="page-view active" id="page-home">
-      <section class="hero-sec">
-        <div class="hero-content">
-          <span class="hero-tag">ADMISSIONS OPEN FOR FALL 2026</span>
-          <h1 class="hero-title">Unlock Your Academic <br><span>Destiny Today</span></h1>
-          <p class="hero-desc">
-            Welcome to EduGate, where your ambition meets world-class instruction. Our streamlined digital portal guarantees a seamless, stress-free path to enrollment.
-          </p>
-          <div class="hero-buttons">
-            <button class="btn btn-primary" onclick="navigateTo('portal')">
-              Start Application 
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+    function handleSubmit(e) {
+      e.preventDefault();
+      if (!validate()) return;
+      onSignup({ name: form.name, email: form.email, password: form.password });
+    }
+
+    return (
+      <div className="center-screen">
+        <div className="auth-card">
+          <h2>📝 Create Account</h2>
+          <div className="auth-sub">Sign up to start managing admissions</div>
+
+          <form onSubmit={handleSubmit}>
+            <label>Full Name</label>
+            <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="e.g. Priya Sharma" />
+            {errors.name && <div className="error-text">{errors.name}</div>}
+
+            <label style={{ marginTop: "12px" }}>Email Address</label>
+            <input type="text" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" />
+            {errors.email && <div className="error-text">{errors.email}</div>}
+
+            <label style={{ marginTop: "12px" }}>Password</label>
+            <input type="password" name="password" value={form.password} onChange={handleChange} placeholder="At least 4 characters" />
+            {errors.password && <div className="error-text">{errors.password}</div>}
+
+            <label style={{ marginTop: "12px" }}>Confirm Password</label>
+            <input type="password" name="confirmPassword" value={form.confirmPassword} onChange={handleChange} placeholder="Re-enter password" />
+            {errors.confirmPassword && <div className="error-text">{errors.confirmPassword}</div>}
+
+            <button type="submit" className="btn">Sign Up</button>
+          </form>
+
+          <div className="switch-text">
+            Already have an account? <a onClick={goToLogin}>Login</a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ============== NAVBAR (shown after login) ============== */
+  function Navbar({ activeTab, setActiveTab, currentUser, onLogout }) {
+    const tabs = [
+      { key: "dashboard", label: "Dashboard" },
+      { key: "admission", label: "New Admission" },
+      { key: "students", label: "Students" },
+      { key: "about", label: "About" }
+    ];
+
+    return (
+      <div className="navbar">
+        <div className="brand">🎓 Admission Portal</div>
+        <div className="nav-links">
+          {tabs.map((t) => (
+            <button
+              key={t.key}
+              className={"nav-btn" + (activeTab === t.key ? " active" : "")}
+              onClick={() => setActiveTab(t.key)}
+            >
+              {t.label}
             </button>
-            <button class="btn btn-secondary" onclick="navigateTo('login')">Check Status</button>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="visual-glow"></div>
-          <div class="visual-card glass-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-muted);">
-              <div style="display: flex; gap: 6px;">
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: #ef4444;"></span>
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span>
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span>
-              </div>
-              <span>edugate-portal-v1.0</span>
-            </div>
-            
-            <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
-              <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.8rem;">
-                <span style="color: var(--text-secondary);">Selection Status</span>
-                <span style="color: var(--success); font-weight: 600;">Active</span>
-              </div>
-              <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; position: relative;">
-                <div style="width: 75%; height: 100%; background: var(--primary); border-radius: 3px;"></div>
-              </div>
-            </div>
-
-            <div style="display: flex; align-items: center; gap: 12px; font-size: 0.85rem;">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--secondary)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 11 11 13 15 9" /></svg>
-              <div>
-                <h4 style="color: white;">Encrypted Candidate Vault</h4>
-                <p style="color: var(--text-muted); font-size: 0.75rem;">Your scholastic uploads are saved safely locally.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="features-grid">
-        <div class="glass-card feature-card">
-          <div class="feature-icon-box">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>
-          </div>
-          <h3>Simple Navigation</h3>
-          <p>Our wizard takes you through the fields securely, ensuring you fill out required items without hassle.</p>
-        </div>
-        <div class="glass-card feature-card">
-          <div class="feature-icon-box" style="color: var(--secondary); background: var(--secondary-glow);">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-          </div>
-          <h3>Advanced Core Programs</h3>
-          <p>Register for trending pathways in computer science, software engineering, biotechnology, and data science.</p>
-        </div>
-        <div class="glass-card feature-card">
-          <div class="feature-icon-box" style="color: var(--success); background: var(--success-glow);">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg>
-          </div>
-          <h3>Direct Officer Assessment</h3>
-          <p>Verify document status, check notes, and interact with the admission panel in real time.</p>
-        </div>
-      </section>
-    </div>
-
-    <!-- LOGIN PAGE -->
-    <div class="page-view" id="page-login">
-      <div class="auth-wrapper">
-        <div class="glass-card auth-card">
-          <div class="auth-header">
-            <h2>Welcome Back</h2>
-            <p>Don't have an account? <span onclick="navigateTo('signup')">Sign Up</span></p>
-          </div>
-          <div class="error-banner" id="login-error" style="display: none;"></div>
-          <form onsubmit="handleLogin(event)">
-            <div class="form-group">
-              <label class="form-label">Email Address</label>
-              <input type="email" class="form-input" id="login-email" required placeholder="alice@example.com">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Password</label>
-              <input type="password" class="form-input" id="login-password" required placeholder="••••••••">
-            </div>
-            <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 10px;">Sign In</button>
-          </form>
-
-          <div style="margin-top: 24px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-            <h4 style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px; text-transform: uppercase;">Demo Accounts</h4>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <button class="btn btn-secondary btn-sm" onclick="fillDemo('alice@example.com', 'password123')" style="justify-content: space-between; font-size: 0.75rem;">
-                <span>Student candidate (Alice)</span>
-                <span style="color: var(--primary);">Load</span>
-              </button>
-              <button class="btn btn-secondary btn-sm" onclick="fillDemo('admin@edugate.com', 'admin123')" style="justify-content: space-between; font-size: 0.75rem;">
-                <span>Admissions Officer (Admin)</span>
-                <span style="color: var(--primary);">Load</span>
-              </button>
-            </div>
-          </div>
+          ))}
+          <button className="nav-btn logout" onClick={onLogout}>
+            Logout ({currentUser.name})
+          </button>
         </div>
       </div>
-    </div>
+    );
+  }
 
-    <!-- SIGN UP PAGE -->
-    <div class="page-view" id="page-signup">
-      <div class="auth-wrapper">
-        <div class="glass-card auth-card">
-          <div class="auth-header">
-            <h2>Create Candidate Account</h2>
-            <p>Already have an account? <span onclick="navigateTo('login')">Log In</span></p>
+  /* ============== DASHBOARD TAB ============== */
+  function Dashboard({ students, currentUser }) {
+    const courses = {};
+    students.forEach((s) => {
+      courses[s.course] = (courses[s.course] || 0) + 1;
+    });
+    const topCourse = Object.keys(courses).sort((a, b) => courses[b] - courses[a])[0];
+
+    return (
+      <div className="card">
+        <h2>Welcome, {currentUser.name} 👋</h2>
+        <div className="stats-grid">
+          <div className="stat-box">
+            <div className="num">{students.length}</div>
+            <div className="label">Total Admissions</div>
           </div>
-          <div class="error-banner" id="signup-error" style="display: none;"></div>
-          <div class="success-banner" id="signup-success" style="display: none;"></div>
-          <form onsubmit="handleSignup(event)">
-            <div class="form-group">
-              <label class="form-label">Full Name</label>
-              <input type="text" class="form-input" id="signup-name" required placeholder="e.g. Alice Smith">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Email Address</label>
-              <input type="email" class="form-input" id="signup-email" required placeholder="alice@example.com">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Password</label>
-              <input type="password" class="form-input" id="signup-password" required placeholder="Min 6 characters">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Confirm Password</label>
-              <input type="password" class="form-input" id="signup-confirm-password" required placeholder="Re-enter password">
-            </div>
-            <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 10px;">Get Started</button>
-          </form>
+          <div className="stat-box">
+            <div className="num">{Object.keys(courses).length}</div>
+            <div className="label">Courses Applied For</div>
+          </div>
+          <div className="stat-box">
+            <div className="num">{topCourse || "—"}</div>
+            <div className="label">Most Popular Course</div>
+          </div>
         </div>
+        <p style={{ color: "#64748b" }}>
+          Use the <b>New Admission</b> tab to register a student, and the <b>Students</b> tab to view or remove existing records.
+        </p>
       </div>
-    </div>
+    );
+  }
 
-    <!-- STUDENT PORTAL / DASHBOARD -->
-    <div class="page-view" id="page-portal">
-      <div class="dash-header">
-        <div>
-          <h1>Student Workspace</h1>
-          <p>Register for target classes and manage credentials.</p>
-        </div>
-        <div id="student-header-badge"></div>
+  /* ============== NEW ADMISSION TAB ============== */
+  function AdmissionForm({ onAdd }) {
+    const [form, setForm] = useState(emptyStudentForm);
+    const [errors, setErrors] = useState({});
+    const [showSuccess, setShowSuccess] = useState(false);
+
+    function handleChange(e) {
+      setForm({ ...form, [e.target.name]: e.target.value });
+    }
+
+    function validate() {
+      const newErrors = {};
+      if (!form.name.trim()) newErrors.name = "Name is required";
+      if (!form.email.trim()) {
+        newErrors.email = "Email is required";
+      } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+        newErrors.email = "Enter a valid email";
+      }
+      if (!form.phone.trim()) {
+        newErrors.phone = "Phone number is required";
+      } else if (!/^\d{10}$/.test(form.phone)) {
+        newErrors.phone = "Enter a valid 10-digit phone number";
+      }
+      if (!form.course) newErrors.course = "Please select a course";
+      if (!form.dob) newErrors.dob = "Date of birth is required";
+      setErrors(newErrors);
+      return Object.keys(newErrors).length === 0;
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      if (!validate()) return;
+      onAdd({ id: Date.now(), ...form });
+      setForm(emptyStudentForm);
+      setErrors({});
+      setShowSuccess(true);
+      setTimeout(() => setShowSuccess(false), 2500);
+    }
+
+    return (
+      <div className="card">
+        <h2>New Admission Form</h2>
+        {showSuccess && <div className="success-banner">✅ Student admitted successfully!</div>}
+
+        <form onSubmit={handleSubmit}>
+          <div className="form-grid">
+            <div>
+              <label>Full Name</label>
+              <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="e.g. Priya Sharma" />
+              {errors.name && <div className="error-text">{errors.name}</div>}
+            </div>
+
+            <div>
+              <label>Email Address</label>
+              <input type="text" name="email" value={form.email} onChange={handleChange} placeholder="e.g. priya@example.com" />
+              {errors.email && <div className="error-text">{errors.email}</div>}
+            </div>
+
+            <div>
+              <label>Phone Number</label>
+              <input type="text" name="phone" value={form.phone} onChange={handleChange} placeholder="10-digit number" />
+              {errors.phone && <div className="error-text">{errors.phone}</div>}
+            </div>
+
+            <div>
+              <label>Date of Birth</label>
+              <input type="date" name="dob" value={form.dob} onChange={handleChange} />
+              {errors.dob && <div className="error-text">{errors.dob}</div>}
+            </div>
+
+            <div>
+              <label>Course Applying For</label>
+              <select name="course" value={form.course} onChange={handleChange}>
+                <option value="">-- Select a course --</option>
+                <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+                <option value="B.Tech Mechanical">B.Tech Mechanical</option>
+                <option value="BBA">BBA</option>
+                <option value="BCA">BCA</option>
+                <option value="B.Sc Mathematics">B.Sc Mathematics</option>
+              </select>
+              {errors.course && <div className="error-text">{errors.course}</div>}
+            </div>
+
+            <div className="full-width">
+              <label>Address (optional)</label>
+              <input type="text" name="address" value={form.address} onChange={handleChange} placeholder="House no, street, city" />
+            </div>
+          </div>
+
+          <button type="submit" className="btn" style={{ width: "auto" }}>Submit Application</button>
+        </form>
       </div>
+    );
+  }
 
-      <!-- If candidate HAS NOT applied, render Wizard -->
-      <div id="portal-form-wizard" style="display: none;">
-        <div class="glass-card step-container">
-          <div class="form-steps-nav">
-            <div class="form-step-tab active" id="wizard-tab-1">01 Personal Details</div>
-            <div class="form-step-tab" id="wizard-tab-2">02 Scholastic Details</div>
-            <div class="form-step-tab" id="wizard-tab-3">03 Scan Uploads</div>
-            <div class="form-step-tab" id="wizard-tab-4">04 Review & Submit</div>
-          </div>
-          
-          <div class="error-banner" id="wizard-error" style="display: none; margin-bottom: 20px;"></div>
+  /* ============== STUDENTS LIST TAB ============== */
+  function StudentsList({ students, onDelete }) {
+    return (
+      <div className="card">
+        <h2>Admitted Students <span className="badge">{students.length}</span></h2>
 
-          <!-- Wizard Step 1 -->
-          <div class="wizard-step active" id="wizard-step-1">
-            <div class="form-grid">
-              <div class="form-group form-full-width">
-                <label class="form-label">Full Name</label>
-                <input type="text" class="form-input" id="form-name" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Date of Birth</label>
-                <input type="date" class="form-input" id="form-dob" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Gender</label>
-                <select class="form-select" id="form-gender">
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div class="form-group form-full-width">
-                <label class="form-label">Contact Number</label>
-                <input type="tel" class="form-input" id="form-phone" placeholder="+1 555-0192" required>
-              </div>
-            </div>
-          </div>
-
-          <!-- Wizard Step 2 -->
-          <div class="wizard-step" id="wizard-step-2">
-            <div class="form-grid">
-              <div class="form-group">
-                <label class="form-label">Senior School Board (10th)</label>
-                <input type="text" class="form-input" id="form-hs-board" value="CBSE" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Marks Percentage / GPA (%)</label>
-                <input type="number" step="0.1" class="form-input" id="form-hs-gpa" placeholder="e.g. 92.4" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Higher Secondary Board (12th)</label>
-                <input type="text" class="form-input" id="form-sec-board" value="CBSE" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Marks Percentage / GPA (%)</label>
-                <input type="number" step="0.1" class="form-input" id="form-sec-gpa" placeholder="e.g. 95.0" required>
-              </div>
-              <div class="form-group form-full-width">
-                <label class="form-label">Target Degree Program</label>
-                <select class="form-select" id="form-course">
-                  <option value="B.Tech Computer Science">B.Tech Computer Science</option>
-                  <option value="B.Tech Electronics & Communication">B.Tech Electronics & Communication</option>
-                  <option value="B.Sc Data Science">B.Sc Data Science</option>
-                  <option value="B.Sc Biotech">B.Sc Biotech</option>
-                  <option value="B.Tech Mechanical Engineering">B.Tech Mechanical Engineering</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- Wizard Step 3 -->
-          <div class="wizard-step" id="wizard-step-3">
-            <div class="file-dropzone" onclick="simulateFileUpload()">
-              <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted)"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
-              <h4 style="color: white;">Mock Document Scanner</h4>
-              <p style="color: var(--text-muted); font-size: 0.85rem;">Click here to simulate uploading your academic transcripts.</p>
-            </div>
-            <div id="uploaded-files-list"></div>
-          </div>
-
-          <!-- Wizard Step 4 -->
-          <div class="wizard-step" id="wizard-step-4">
-            <div class="review-section">
-              <h4 style="color: var(--secondary); margin-bottom: 12px;">Candidate Assessment Summary</h4>
-              <div class="review-grid-data">
-                <div class="review-item-box"><span class="review-item-label">Full Name</span><strong id="review-name">-</strong></div>
-                <div class="review-item-box"><span class="review-item-label">Date of Birth</span><strong id="review-dob">-</strong></div>
-                <div class="review-item-box"><span class="review-item-label">Phone</span><strong id="review-phone">-</strong></div>
-                <div class="review-item-box"><span class="review-item-label">Selected Class</span><strong id="review-course" style="color: var(--secondary);">-</strong></div>
-                <div class="review-item-box"><span class="review-item-label">12th Aggregate Score</span><strong id="review-gpa">-</strong></div>
-                <div class="review-item-box" class="form-full-width"><span class="review-item-label">Attachments</span><strong id="review-files">-</strong></div>
-              </div>
-            </div>
-            <div style="display: flex; gap: 10px; background: rgba(99,102,241,0.05); padding: 16px; border-radius: 8px; border: 1px solid rgba(99,102,241,0.1); margin-top: 20px;">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--primary)" stroke-width="2" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 11 11 13 15 9" /></svg>
-              <p style="font-size: 0.8rem; color: var(--text-secondary);">
-                By submitting this form, you verify that all credentials and mark aggregates loaded are authentic.
-              </p>
-            </div>
-          </div>
-
-          <div class="form-actions-footer">
-            <button class="btn btn-secondary" id="wizard-btn-back" onclick="wizardBack()" style="visibility: hidden;">Back</button>
-            <button class="btn btn-primary" id="wizard-btn-next" onclick="wizardNext()">Next Step</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- If candidate HAS applied, render application status tracker -->
-      <div id="portal-status-tracker" style="display: none;">
-        <div class="dash-grid">
-          
-          <div style="display: flex; flex-direction: column; gap: 24px;">
-            <!-- Status Header Card -->
-            <div class="glass-card status-card">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
-                <div>
-                  <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Application Status</span>
-                  <h2 style="color: white; margin-top: 4px;" id="tracker-status-text">Under Committee Assessment</h2>
-                </div>
-                <span class="status-badge" id="tracker-status-badge">Reviewing</span>
-              </div>
-              <p style="font-size: 0.95rem; color: var(--text-secondary); background: rgba(255,255,255,0.02); padding: 16px; border-radius: 8px; border-left: 3.5px solid var(--primary); margin-bottom: 24px;">
-                <strong>Admissions Verdict Notes:</strong> <span id="tracker-status-comment">Evaluating your transcripts.</span>
-              </p>
-
-              <!-- Tuition fee payment banner -->
-              <div id="tuition-payment-prompt" style="display: none; background: rgba(6, 182, 212, 0.05); border: 1px solid rgba(6, 182, 212, 0.2); padding: 20px; border-radius: 12px; display: flex; flex-direction: column; gap: 14px; margin-top: 20px;">
-                <div style="display: flex; gap: 12px;">
-                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--secondary)" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>
-                  <div>
-                    <h4 style="color: white;">Official Admission Fees Required</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.85rem;">To secure your allocated candidate seat, a portal fee of <strong>$150</strong> must be completed.</p>
-                  </div>
-                </div>
-                <button class="btn btn-primary" onclick="openPaymentModal()" style="align-self: flex-start; background: var(--secondary); box-shadow: 0 4px 14px var(--secondary-glow);">Pay Fee Now ($150)</button>
-              </div>
-
-              <!-- Fees Paid Success banner -->
-              <div id="tuition-paid-banner" style="display: none; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); padding: 20px; border-radius: 12px; display: flex; gap: 12px; align-items: center; margin-top: 20px;">
-                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--success)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
-                <div>
-                  <h4 style="color: white;">Officially Enrolled!</h4>
-                  <p style="color: var(--text-secondary); font-size: 0.85rem;">Your transaction was processed. Welcome to EduGate University!</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Candidate application overview -->
-            <div class="glass-card" style="padding: 24px;">
-              <h3 style="color: white; margin-bottom: 18px;">Scholastic Summary</h3>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 0.9rem;">
-                <div>
-                  <span style="color: var(--text-muted); display: block; font-size: 0.75rem;">PREFERRED PROGRAM</span>
-                  <strong id="summary-course">-</strong>
-                </div>
-                <div>
-                  <span style="color: var(--text-muted); display: block; font-size: 0.75rem;">12TH CLASS Aggregate</span>
-                  <strong id="summary-gpa">-</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Progress Side Timeline -->
-          <div class="glass-card" style="padding: 24px; height: fit-content;">
-            <h3 style="color: white; margin-bottom: 8px;">Registration Pathway</h3>
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px;">Track your candidate progress.</p>
-            
-            <div class="status-timeline">
-              <div class="status-time-step completed" id="track-step-1">
-                <div class="status-time-node"></div>
-                <div class="status-time-title">Registration Transmitted</div>
-                <div class="status-time-desc">Received by admissions</div>
-              </div>
-              <div class="status-time-step" id="track-step-2">
-                <div class="status-time-node"></div>
-                <div class="status-time-title">Document Evaluations</div>
-                <div class="status-time-desc">Verifying aggregates</div>
-              </div>
-              <div class="status-time-step" id="track-step-3">
-                <div class="status-time-node"></div>
-                <div class="status-time-title">Selection Outcome</div>
-                <div class="status-time-desc">Pending decision</div>
-              </div>
-              <div class="status-time-step" id="track-step-4">
-                <div class="status-time-node"></div>
-                <div class="status-time-title">Enrolled & Confirmed</div>
-                <div class="status-time-desc">Requires fee check</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- ADMINISTRATIVE BOARD (ADMIN) -->
-    <div class="page-view" id="page-admin">
-      <div class="dash-header">
-        <div>
-          <h1>Admissions Cockpit</h1>
-          <p>Evaluate Candidates and modify admission verdicts.</p>
-        </div>
-        <div class="user-badge" style="background: rgba(168, 85, 247, 0.05); border-color: rgba(168, 85, 247, 0.2);">
-          <div class="user-avatar" style="background: var(--primary);">A</div>
-          <div>
-            <h4 style="color: white; font-size: 0.9rem;">Admissions Director</h4>
-            <p style="color: var(--text-secondary); font-size: 0.75rem;">admin@edugate.com</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Metric Stats -->
-      <div class="stats-grid">
-        <div class="glass-card stat-card">
-          <div class="stat-info">
-            <span class="stat-label">Total Applied</span>
-            <span class="stat-val" id="stat-total-apps">0</span>
-          </div>
-        </div>
-        <div class="glass-card stat-card">
-          <div class="stat-info">
-            <span class="stat-label">Pending Reviews</span>
-            <span class="stat-val" id="stat-pending-apps" style="color: var(--warning);">0</span>
-          </div>
-        </div>
-        <div class="glass-card stat-card">
-          <div class="stat-info">
-            <span class="stat-label">Approved Seats</span>
-            <span class="stat-val" id="stat-approved-apps" style="color: var(--success);">0</span>
-          </div>
-        </div>
-        <div class="glass-card stat-card">
-          <div class="stat-info">
-            <span class="stat-label">Rejected Candidates</span>
-            <span class="stat-val" id="stat-rejected-apps" style="color: var(--danger);">0</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Applicant directory table -->
-      <div class="glass-card" style="padding: 24px; margin-top: 24px;">
-        <h3 style="color: white; margin-bottom: 12px;">Candidate Applications</h3>
-        
-        <div style="overflow-x: auto;">
-          <table class="admin-table">
+        {students.length === 0 ? (
+          <div className="empty-msg">No students admitted yet. Go to "New Admission" to add one.</div>
+        ) : (
+          <table>
             <thead>
               <tr>
-                <th>Candidate Profile</th>
-                <th>Target Class</th>
-                <th>Secondary Aggregate</th>
-                <th>Status</th>
-                <th>Fees Paid</th>
-                <th>Assessment</th>
+                <th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>DOB</th><th>Action</th>
               </tr>
             </thead>
-            <tbody id="admin-applicants-tbody"></tbody>
+            <tbody>
+              {students.map((s) => (
+                <tr key={s.id}>
+                  <td>{s.name}</td>
+                  <td>{s.email}</td>
+                  <td>{s.phone}</td>
+                  <td>{s.course}</td>
+                  <td>{s.dob}</td>
+                  <td>
+                    <button className="btn btn-danger" onClick={() => onDelete(s.id)}>Remove</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
           </table>
-        </div>
+        )}
       </div>
-    </div>
+    );
+  }
 
-  </main>
-
-  <!-- MOCK VIRTUAL CREDIT CARD PAYMENT OVERLAY -->
-  <div class="modal-overlay" id="payment-modal">
-    <div class="glass-card payment-card" style="width: 100%; max-width: 460px; padding: 32px; background: #0f172a;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-        <h3 style="color: white;">Admissions Processing Fee</h3>
-        <button onclick="closePaymentModal()" style="border:none; background:transparent; color:var(--text-muted); cursor:pointer;">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
-        </button>
+  /* ============== ABOUT TAB ============== */
+  function About() {
+    return (
+      <div className="card">
+        <h2>About This Portal</h2>
+        <p>
+          This Student Admission Portal is a simple demo project built using
+          <b> HTML, CSS, JavaScript and React</b>. It lets staff create an
+          account, log in, register new student admissions, and manage the
+          list of admitted students.
+        </p>
+        <p style={{ color: "#64748b" }}>
+          Note: This is a front-end only demo — data is stored in memory and
+          will reset when you refresh the page. Connect it to a real backend
+          (like Node.js + a database) to make it permanent.
+        </p>
       </div>
+    );
+  }
 
-      <div class="card-preview" style="background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%); border-radius: var(--radius-md); padding: 24px; margin-bottom: 24px; display: flex; flex-direction: column; justify-content: space-between; height: 180px;">
-        <div class="card-top" style="display: flex; justify-content: space-between;">
-          <div class="card-chip" style="width: 40px; height: 30px; border-radius: 4px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);"></div>
-          <div style="color:white; font-size:0.8rem; font-weight:bold;">EDU_CARD</div>
-        </div>
-        <div class="card-number" id="card-preview-number" style="font-family: monospace; font-size: 1.25rem; letter-spacing: 2px;">•••• •••• •••• ••••</div>
-        <div class="card-bottom" style="display: flex; justify-content: space-between;">
-          <div class="card-holder" style="display: flex; flex-direction: column;">
-            <label style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;">Cardholder</label>
-            <span id="card-preview-name" style="color: white; font-size: 0.85rem;">CANDIDATE NAME</span>
-          </div>
-          <div class="card-expiry" style="display: flex; flex-direction: column;">
-            <label style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;">Expires</label>
-            <span id="card-preview-expiry" style="color: white; font-size: 0.85rem;">MM/YY</span>
-          </div>
-        </div>
-      </div>
+  /* ============== HOME PAGE (post-login shell) ============== */
+  function HomePage({ currentUser, onLogout }) {
+    const [activeTab, setActiveTab] = useState("dashboard");
+    const [students, setStudents] = useState([]);
 
-      <form onsubmit="handlePaymentSubmit(event)">
-        <div class="form-group">
-          <label class="form-label">Cardholder Name</label>
-          <input type="text" class="form-input" id="pay-cardholder" required oninput="syncCardPreview()">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Card Number</label>
-          <input type="text" class="form-input" id="pay-number" placeholder="4111 2222 3333 4444" required oninput="formatCardNumber()">
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-          <div class="form-group">
-            <label class="form-label">Expiry</label>
-            <input type="text" class="form-input" id="pay-expiry" placeholder="MM/YY" required oninput="formatCardExpiry()">
-          </div>
-          <div class="form-group">
-            <label class="form-label">CVV Code</label>
-            <input type="password" class="form-input" id="pay-cvv" placeholder="•••" required maxlength="3">
-          </div>
-        </div>
-        <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 10px; background: var(--secondary);">Confirm & pay $150</button>
-      </form>
-    </div>
-  </div>
+    function handleAddStudent(student) {
+      setStudents([student, ...students]);
+    }
 
-  <!-- ADMIN EVALUATION DRAWER OVERLAY -->
-  <div class="modal-overlay" id="evaluation-modal">
-    <div class="glass-card" style="width: 100%; max-width: 550px; padding: 32px; background: #0f172a;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
-        <h3 style="color: white;">Evaluate Candidate Profile</h3>
-        <button onclick="closeEvaluationModal()" style="border:none; background:transparent; color:var(--text-muted); cursor:pointer;">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
-        </button>
-      </div>
+    function handleDeleteStudent(id) {
+      setStudents(students.filter((s) => s.id !== id));
+    }
 
-      <div class="review-section" style="background: rgba(255,255,255,0.01); margin-bottom: 20px;">
-        <h4 style="margin-bottom: 12px; font-size: 0.95rem;">Credentials</h4>
-        <div class="review-grid-data" style="grid-template-columns: 1fr 1fr;">
-          <div class="review-item-box"><span class="review-item-label">Name</span><strong id="eval-name">-</strong></div>
-          <div class="review-item-box"><span class="review-item-label">Email</span><strong id="eval-email">-</strong></div>
-          <div class="review-item-box"><span class="review-item-label">Selected Program</span><strong id="eval-course">-</strong></div>
-          <div class="review-item-box"><span class="review-item-label">12th Score</span><strong id="eval-gpa">-</strong></div>
-          <div class="review-item-box" style="grid-column: span 2;"><span class="review-item-label">Files Uploaded</span><strong id="eval-files">-</strong></div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Admissions Officer Comments</label>
-        <textarea class="form-textarea" id="eval-comments" rows="3" placeholder="Provide candidate notes..."></textarea>
-      </div>
-
-      <div style="display: flex; gap: 12px; margin-top: 24px;">
-        <button class="btn btn-secondary" onclick="updateStatus('Reviewing')" style="flex: 1;">Under Review</button>
-        <button class="btn" onclick="updateStatus('Approved')" style="flex: 1; background: var(--success); color: white;">Approve Candidate</button>
-        <button class="btn btn-danger" onclick="updateStatus('Rejected')" style="flex: 1;">Reject</button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="footer-container">
-    <div class="footer">
+    return (
       <div>
-        <div class="logo" style="margin-bottom: 12px;">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" /></svg>
-          <span>EduGate</span>
+        <Navbar
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          currentUser={currentUser}
+          onLogout={onLogout}
+        />
+        <div className="container">
+          {activeTab === "dashboard" && <Dashboard students={students} currentUser={currentUser} />}
+          {activeTab === "admission" && <AdmissionForm onAdd={handleAddStudent} />}
+          {activeTab === "students" && <StudentsList students={students} onDelete={handleDeleteStudent} />}
+          {activeTab === "about" && <About />}
         </div>
-        <p style="font-size: 0.9rem; color: var(--text-secondary);">Direct admissions portal to fast track student registration.</p>
       </div>
-      <div>
-        <h4 style="color: white; margin-bottom: 16px;">Programs</h4>
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--text-secondary);">
-          <li>Computer Science</li>
-          <li>Data Science</li>
-          <li>Biotech Engineering</li>
-        </ul>
-      </div>
-      <div>
-        <h4 style="color: white; margin-bottom: 16px;">Support</h4>
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--text-secondary);">
-          <li>Help Center</li>
-          <li>FAQs</li>
-          <li>Privacy Policy</li>
-        </ul>
-      </div>
-      <div>
-        <h4 style="color: white; margin-bottom: 16px;">Contacts</h4>
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--text-secondary);">
-          <li>admissions@edugate.edu</li>
-          <li>+1 (555) 123-4567</li>
-        </ul>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 EduGate University. All rights reserved.</span>
-        <span>Pure Frontend Application Mockup</span>
-      </div>
-    </div>
-  </footer>
+    );
+  }
 
-  <!-- DYNAMIC CORE JAVASCRIPT STATE ENGINE -->
-  <script>
-    // --- MOCK CANDIDATES DATA DB ---
-    const INITIAL_APPLICATIONS = [
-      {
-        email: 'alice@example.com',
-        fullName: 'Alice Smith',
-        dob: '2004-05-14',
-        gender: 'Female',
-        phone: '+1 555-0192',
-        highSchoolBoard: 'CBSE',
-        highSchoolGPA: '92.4',
-        secondarySchoolBoard: 'CBSE',
-        secondarySchoolGPA: '95.0',
-        preferredCourse: 'B.Tech Computer Science',
-        documents: ['alice_transcript.pdf', 'alice_id.jpg'],
-        status: 'Approved',
-        paymentStatus: 'Pending',
-        comments: 'Academic credentials verified. Waiting for application fee payment.'
-      },
-      {
-        email: 'bob@example.com',
-        fullName: 'Bob Johnson',
-        dob: '2003-11-22',
-        gender: 'Male',
-        phone: '+1 555-0183',
-        highSchoolBoard: 'State Board',
-        highSchoolGPA: '85.5',
-        secondarySchoolBoard: 'State Board',
-        secondarySchoolGPA: '88.0',
-        preferredCourse: 'B.Sc Data Science',
-        documents: ['bob_grades.pdf'],
-        status: 'Reviewing',
-        paymentStatus: 'Paid',
-        comments: 'Documents received. Core STEM score is being evaluated by the committee.'
-      }
-    ];
+  /* ============== ROOT APP (handles page switching) ============== */
+  function App() {
+    // page can be "login", "signup", or "home"
+    const [page, setPage] = useState("login");
 
-    const INITIAL_USERS = [
-      { name: 'Alice Smith', email: 'alice@example.com', password: 'password123', role: 'student' },
-      { name: 'Bob Johnson', email: 'bob@example.com', password: 'password123', role: 'student' },
-      { name: 'Admissions Office', email: 'admin@edugate.com', password: 'admin123', role: 'admin' }
-    ];
+    // demo account so you can log in immediately: demo@example.com / 1234
+    const [users, setUsers] = useState([
+      { name: "Demo User", email: "demo@example.com", password: "1234" }
+    ]);
 
-    // Global States
-    let users = JSON.parse(localStorage.getItem('edugate_users')) || INITIAL_USERS;
-    let applications = JSON.parse(localStorage.getItem('edugate_applications')) || INITIAL_APPLICATIONS;
-    let currentUser = JSON.parse(localStorage.getItem('edugate_current_user')) || null;
-    
-    // Portal Form wizard state
-    let activeWizardStep = 1;
-    let wizardFiles = [];
-    
-    // Evaluation state
-    let evaluatingEmail = null;
+    const [currentUser, setCurrentUser] = useState(null);
 
-    // --- APPLICATION STARTUP ---
-    window.onload = function() {
-      // Sync local databases
-      localStorage.setItem('edugate_users', JSON.stringify(users));
-      localStorage.setItem('edugate_applications', JSON.stringify(applications));
-      
-      updateAuthNavbar();
-      renderAdminDashboard();
-      syncPortalStatus();
-    };
-
-    // --- ROUTER ENGINE ---
-    function navigateTo(pageId) {
-      // Deactivate all page links
-      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-      // Deactivate all page views
-      document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
-
-      // Special Route checks
-      if (pageId === 'portal' && !currentUser) {
-        pageId = 'login';
-      }
-      if (pageId === 'admin' && (!currentUser || currentUser.role !== 'admin')) {
-        pageId = 'home';
-      }
-
-      // Activate selected elements
-      const targetPage = document.getElementById('page-' + pageId);
-      if (targetPage) {
-        targetPage.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      const activeLink = document.getElementById('link-' + (pageId === 'portal' ? 'portal' : pageId === 'admin' ? 'admin' : 'home'));
-      if (activeLink) activeLink.classList.add('active');
-      
-      // Sync display pages
-      if (pageId === 'portal') syncPortalStatus();
-      if (pageId === 'admin') renderAdminDashboard();
+    function handleSignup(newUser) {
+      setUsers([...users, newUser]);
+      setPage("login");
     }
 
-    // --- Dynamic Profile navbar actions ---
-    function updateAuthNavbar() {
-      const container = document.getElementById('nav-auth-actions');
-      const adminLink = document.getElementById('link-admin');
-      
-      if (currentUser) {
-        // Show Admin link if Admin
-        if (currentUser.role === 'admin') {
-          adminLink.style.display = 'block';
-        } else {
-          adminLink.style.display = 'none';
-        }
-
-        container.innerHTML = `
-          <div class="profile-trigger" onclick="toggleDropdown()">
-            <div class="user-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white;">
-              ${currentUser.name.charAt(0)}
-            </div>
-            <span style="font-weight:600; color:white;">${currentUser.name.split(' ')[0]}</span>
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9" /></svg>
-            
-            <div class="glass-card profile-dropdown" id="dropdown-menu" style="background:#0f172a; border: 1px solid var(--border-color);">
-              <div style="font-size:0.75rem; color:var(--text-muted); padding:8px; border-bottom:1px solid var(--border-color);">Role: ${currentUser.role}</div>
-              <button class="btn btn-secondary btn-sm" onclick="handleLogout()" style="color:var(--danger); background:transparent; border:none; justify-content:flex-start; padding:8px;">Sign Out</button>
-            </div>
-          </div>
-        `;
-      } else {
-        adminLink.style.display = 'none';
-        container.innerHTML = `
-          <button class="btn btn-secondary btn-sm" onclick="navigateTo('login')">Log In</button>
-          <button class="btn btn-primary btn-sm" onclick="navigateTo('signup')">Apply Now</button>
-        `;
-      }
-    }
-
-    function toggleDropdown() {
-      const dropdown = document.getElementById('dropdown-menu');
-      if (dropdown) dropdown.classList.toggle('active');
-    }
-
-    // Close dropdown click out
-    window.addEventListener('click', function(e) {
-      if (!e.target.closest('.profile-trigger')) {
-        const dropdown = document.getElementById('dropdown-menu');
-        if (dropdown) dropdown.classList.remove('active');
-      }
-    });
-
-    // --- AUTH OPERATIONS ---
-    function fillDemo(email, pass) {
-      document.getElementById('login-email').value = email;
-      document.getElementById('login-password').value = pass;
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('login-email').value;
-      const pass = document.getElementById('login-password').value;
-      const errorDiv = document.getElementById('login-error');
-      
-      errorDiv.style.display = 'none';
-
-      const matchedUser = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === pass);
-      
-      if (matchedUser) {
-        currentUser = matchedUser;
-        localStorage.setItem('edugate_current_user', JSON.stringify(currentUser));
-        updateAuthNavbar();
-        
-        if (currentUser.role === 'admin') {
-          navigateTo('admin');
-        } else {
-          navigateTo('portal');
-        }
-      } else {
-        errorDiv.textContent = 'Invalid email or password credentials.';
-        errorDiv.style.display = 'flex';
-      }
-    }
-
-    function handleSignup(e) {
-      e.preventDefault();
-      const name = document.getElementById('signup-name').value;
-      const email = document.getElementById('signup-email').value;
-      const pass = document.getElementById('signup-password').value;
-      const confirmPass = document.getElementById('signup-confirm-password').value;
-      
-      const errorDiv = document.getElementById('signup-error');
-      const successDiv = document.getElementById('signup-success');
-      
-      errorDiv.style.display = 'none';
-      successDiv.style.display = 'none';
-
-      if (pass !== confirmPass) {
-        errorDiv.textContent = 'Passwords do not match.';
-        errorDiv.style.display = 'flex';
-        return;
-      }
-
-      if (pass.length < 6) {
-        errorDiv.textContent = 'Password must be at least 6 characters.';
-        errorDiv.style.display = 'flex';
-        return;
-      }
-
-      const emailExists = users.some(u => u.email.toLowerCase() === email.toLowerCase());
-      if (emailExists) {
-        errorDiv.textContent = 'Email profile already registered.';
-        errorDiv.style.display = 'flex';
-        return;
-      }
-
-      const newUser = { name, email, password: pass, role: 'student' };
-      users.push(newUser);
-      localStorage.setItem('edugate_users', JSON.stringify(users));
-
-      successDiv.textContent = 'Account created successfully! Auto logging in...';
-      successDiv.style.display = 'flex';
-
-      setTimeout(() => {
-        currentUser = newUser;
-        localStorage.setItem('edugate_current_user', JSON.stringify(currentUser));
-        updateAuthNavbar();
-        navigateTo('portal');
-        
-        // Reset fields
-        document.getElementById('signup-name').value = '';
-        document.getElementById('signup-email').value = '';
-        document.getElementById('signup-password').value = '';
-        document.getElementById('signup-confirm-password').value = '';
-        successDiv.style.display = 'none';
-      }, 1500);
+    function handleLogin(user) {
+      setCurrentUser(user);
+      setPage("home");
     }
 
     function handleLogout() {
-      currentUser = null;
-      localStorage.removeItem('edugate_current_user');
-      updateAuthNavbar();
-      navigateTo('home');
+      setCurrentUser(null);
+      setPage("login");
     }
 
-    // --- PORTAL WIZARD STATE MANAGER ---
-    function syncPortalStatus() {
-      if (!currentUser) return;
-
-      const badge = document.getElementById('student-header-badge');
-      badge.innerHTML = `
-        <div class="user-badge">
-          <div class="user-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white;">
-            ${currentUser.name.charAt(0)}
-          </div>
-          <div>
-            <h4 style="color:white; font-size:0.85rem;">${currentUser.name}</h4>
-            <p style="color:var(--text-muted); font-size:0.7rem;">${currentUser.email}</p>
-          </div>
-        </div>
-      `;
-
-      const myApp = applications.find(a => a.email.toLowerCase() === currentUser.email.toLowerCase());
-      
-      const wizardDiv = document.getElementById('portal-form-wizard');
-      const trackerDiv = document.getElementById('portal-status-tracker');
-
-      if (myApp) {
-        wizardDiv.style.display = 'none';
-        trackerDiv.style.display = 'block';
-        
-        document.getElementById('tracker-status-text').textContent = myApp.paymentStatus === 'Paid' && myApp.status === 'Approved' ? 'Seat Confirmed' : myApp.status;
-        const statusBadge = document.getElementById('tracker-status-badge');
-        statusBadge.className = `status-badge status-${myApp.status}`;
-        statusBadge.textContent = myApp.paymentStatus === 'Paid' && myApp.status === 'Approved' ? 'Enrolled' : myApp.status;
-
-        document.getElementById('tracker-status-comment').textContent = myApp.comments;
-        document.getElementById('summary-course').textContent = myApp.preferredCourse;
-        document.getElementById('summary-gpa').textContent = myApp.secondarySchoolGPA + '%';
-
-        const paymentPrompt = document.getElementById('tuition-payment-prompt');
-        const paidBanner = document.getElementById('tuition-paid-banner');
-
-        if (myApp.status === 'Approved') {
-          if (myApp.paymentStatus === 'Paid') {
-            paymentPrompt.style.display = 'none';
-            paidBanner.style.display = 'flex';
-          } else {
-            paymentPrompt.style.display = 'flex';
-            paidBanner.style.display = 'none';
-          }
-        } else {
-          paymentPrompt.style.display = 'none';
-          paidBanner.style.display = 'none';
-        }
-
-        document.querySelectorAll('.status-time-step').forEach((step, idx) => {
-          step.classList.remove('completed');
-          if (idx === 0) step.classList.add('completed');
-          if (idx === 1 && (myApp.status === 'Reviewing' || myApp.status === 'Approved')) {
-            step.classList.add('completed');
-          }
-          if (idx === 2 && myApp.status === 'Approved') {
-            step.classList.add('completed');
-          }
-          if (idx === 3 && myApp.paymentStatus === 'Paid') {
-            step.classList.add('completed');
-          }
-        });
-
-      } else {
-        trackerDiv.style.display = 'none';
-        wizardDiv.style.display = 'block';
-        resetWizardForm();
-      }
+    if (page === "login") {
+      return <LoginPage users={users} onLogin={handleLogin} goToSignup={() => setPage("signup")} />;
     }
-
-    function resetWizardForm() {
-      activeWizardStep = 1;
-      wizardFiles = [];
-      document.getElementById('form-name').value = currentUser.name;
-      document.getElementById('form-dob').value = '';
-      document.getElementById('form-phone').value = '';
-      document.getElementById('form-hs-gpa').value = '';
-      document.getElementById('form-sec-gpa').value = '';
-      document.getElementById('uploaded-files-list').innerHTML = '';
-      showWizardStep(1);
+    if (page === "signup") {
+      return <SignupPage users={users} onSignup={handleSignup} goToLogin={() => setPage("login")} />;
     }
+    return <HomePage currentUser={currentUser} onLogout={handleLogout} />;
+  }
 
-    function showWizardStep(stepNum) {
-      activeWizardStep = stepNum;
-      
-      document.querySelectorAll('.wizard-step').forEach(step => step.classList.remove('active'));
-      document.getElementById('wizard-step-' + stepNum).classList.add('active');
+  const root = ReactDOM.createRoot(document.getElementById("root"));
+  root.render(<App />);
+</script>
 
-      document.querySelectorAll('.form-step-tab').forEach((tab, idx) => {
-        tab.classList.remove('active', 'completed');
-        if (idx + 1 === stepNum) {
-          tab.classList.add('active');
-        } else if (idx + 1 < stepNum) {
-          tab.classList.add('completed');
-        }
-      });
-
-      const backBtn = document.getElementById('wizard-btn-back');
-      const nextBtn = document.getElementById('wizard-btn-next');
-
-      if (stepNum > 1) {
-        backBtn.style.visibility = 'visible';
-      } else {
-        backBtn.style.visibility = 'hidden';
-      }
-
-      if (stepNum === 4) {
-        nextBtn.textContent = 'Submit Application';
-        loadWizardReviewData();
-      } else {
-        nextBtn.textContent = 'Next Step';
-      }
-    }
-
-    function wizardNext() {
-      const errorDiv = document.getElementById('wizard-error');
-      errorDiv.style.display = 'none';
-
-      if (activeWizardStep === 1) {
-        const name = document.getElementById('form-name').value;
-        const dob = document.getElementById('form-dob').value;
-        const phone = document.getElementById('form-phone').value;
-        
-        if (!name || !dob || !phone) {
-          showWizardError('Please fill out all personal details.');
-          return;
-        }
-        showWizardStep(2);
-      } else if (activeWizardStep === 2) {
-        const gpa10 = parseFloat(document.getElementById('form-hs-gpa').value);
-        const gpa12 = parseFloat(document.getElementById('form-sec-gpa').value);
-        
-        if (isNaN(gpa10) || isNaN(gpa12)) {
-          showWizardError('Please enter valid scholastic aggregate marks.');
-          return;
-        }
-        if (gpa10 < 0 || gpa10 > 100 || gpa12 < 0 || gpa12 > 100) {
-          showWizardError('Marks must fall in the range 0% to 100%.');
-          return;
-        }
-        showWizardStep(3);
-      } else if (activeWizardStep === 3) {
-        if (wizardFiles.length === 0) {
-          showWizardError('Please scan and upload at least one scholastic credential file.');
-          return;
-        }
-        showWizardStep(4);
-      } else if (activeWizardStep === 4) {
-        submitWizardApplication();
-      }
-    }
-
-    function wizardBack() {
-      if (activeWizardStep > 1) {
-        showWizardStep(activeWizardStep - 1);
-      }
-    }
-
-    function showWizardError(msg) {
-      const errorDiv = document.getElementById('wizard-error');
-      errorDiv.textContent = msg;
-      errorDiv.style.display = 'flex';
-      window.scrollTo({ top: 100, behavior: 'smooth' });
-    }
-
-    function simulateFileUpload() {
-      const mockNames = ['transcript_scan.pdf', 'national_id_card.png', 'highschool_grades.pdf'];
-      const randomFile = mockNames[Math.floor(Math.random() * mockNames.length)];
-      
-      if (!wizardFiles.includes(randomFile)) {
-        wizardFiles.push(randomFile);
-        renderWizardFiles();
-      }
-    }
-
-    function renderWizardFiles() {
-      const container = document.getElementById('uploaded-files-list');
-      container.innerHTML = `<h5 style="color:white; margin:16px 0 8px 0;">Attached Scans (${wizardFiles.length})</h5>`;
-      
-      wizardFiles.forEach((file, idx) => {
-        container.innerHTML += `
-          <div class="file-item">
-            <span style="font-size:0.9rem; color:white;">${file}</span>
-            <button onclick="removeWizardFile(${idx})" style="border:none; background:transparent; color:var(--danger); cursor:pointer;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
-            </button>
-          </div>
-        `;
-      });
-    }
-
-    function removeWizardFile(idx) {
-      wizardFiles.splice(idx, 1);
-      renderWizardFiles();
-    }
-
-    function loadWizardReviewData() {
-      document.getElementById('review-name').textContent = document.getElementById('form-name').value;
-      document.getElementById('review-dob').textContent = document.getElementById('form-dob').value;
-      document.getElementById('review-phone').textContent = document.getElementById('form-phone').value;
-      document.getElementById('review-course').textContent = document.getElementById('form-course').value;
-      document.getElementById('review-gpa').textContent = document.getElementById('form-sec-gpa').value + '%';
-      document.getElementById('review-files').textContent = wizardFiles.join(', ');
-    }
-
-    function submitWizardApplication() {
-      const newApp = {
-        email: currentUser.email,
-        fullName: document.getElementById('form-name').value,
-        dob: document.getElementById('form-dob').value,
-        gender: document.getElementById('form-gender').value,
-        phone: document.getElementById('form-phone').value,
-        highSchoolBoard: document.getElementById('form-hs-board').value,
-        highSchoolGPA: document.getElementById('form-hs-gpa').value,
-        secondarySchoolBoard: document.getElementById('form-sec-board').value,
-        secondarySchoolGPA: document.getElementById('form-sec-gpa').value,
-        preferredCourse: document.getElementById('form-course').value,
-        documents: wizardFiles,
-        status: 'Applied',
-        paymentStatus: 'Pending',
-        comments: 'Application transmitted successfully. Awaiting initial document check.'
-      };
-
-      applications.push(newApp);
-      localStorage.setItem('edugate_applications', JSON.stringify(applications));
-      syncPortalStatus();
-    }
-
-    // --- MOCK FEE TUITION PAYMENT MODAL ---
-    function openPaymentModal() {
-      document.getElementById('pay-cardholder').value = currentUser.name.toUpperCase();
-      document.getElementById('card-preview-name').textContent = currentUser.name.toUpperCase();
-      document.getElementById('payment-modal').classList.add('active');
-    }
-
-    // formatting functions
-    function formatCardNumber() {
-      const input = document.getElementById('pay-number');
-      let val = input.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
-      let matches = val.match(/\d{4,16}/g);
-      let match = matches && matches[0] || '';
-      let parts = [];
-
-      for (let i=0, len=match.length; i<len; i+=4) {
-        parts.push(match.substring(i, i+4));
-      }
-
-      if (parts.length > 0) {
-        input.value = parts.join(' ');
-      } else {
-        input.value = val;
-      }
-      
-      document.getElementById('card-preview-number').textContent = input.value || '•••• •••• •••• ••••';
-    }
-
-    function formatCardExpiry() {
-      const input = document.getElementById('pay-expiry');
-      let val = input.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
-      if (val.length >= 2) {
-        input.value = val.substring(0, 2) + '/' + val.substring(2, 4);
-      } else {
-        input.value = val;
-      }
-      document.getElementById('card-preview-expiry').textContent = input.value || 'MM/YY';
-    }
-
-    function syncCardPreview() {
-      document.getElementById('card-preview-name').textContent = document.getElementById('pay-cardholder').value.toUpperCase() || 'CANDIDATE NAME';
-    }
-
-    function closePaymentModal() {
-      document.getElementById('payment-modal').classList.remove('active');
-      document.getElementById('pay-number').value = '';
-      document.getElementById('pay-expiry').value = '';
-      document.getElementById('pay-cvv').value = '';
-      document.getElementById('card-preview-number').textContent = '•••• •••• •••• ••••';
-      document.getElementById('card-preview-expiry').textContent = 'MM/YY';
-    }
-
-    function handlePaymentSubmit(e) {
-      e.preventDefault();
-      
-      const myApp = applications.find(a => a.email.toLowerCase() === currentUser.email.toLowerCase());
-      if (myApp) {
-        myApp.paymentStatus = 'Paid';
-        myApp.comments = 'Tuition fee cleared. Candidate registered in system list.';
-        localStorage.setItem('edugate_applications', JSON.stringify(applications));
-      }
-
-      closePaymentModal();
-      syncPortalStatus();
-    }
-
-    // --- ADMIN COCKPIT OPERATIONS ---
-    function renderAdminDashboard() {
-      const tbody = document.getElementById('admin-applicants-tbody');
-      if (!tbody) return;
-
-      tbody.innerHTML = '';
-      
-      document.getElementById('stat-total-apps').textContent = applications.length;
-      document.getElementById('stat-pending-apps').textContent = applications.filter(a => a.status === 'Applied' || a.status === 'Reviewing').length;
-      document.getElementById('stat-approved-apps').textContent = applications.filter(a => a.status === 'Approved').length;
-      document.getElementById('stat-rejected-apps').textContent = applications.filter(a => a.status === 'Rejected').length;
-
-      applications.forEach(app => {
-        tbody.innerHTML += `
-          <tr>
-            <td>
-              <strong>${app.fullName}</strong>
-              <div style="font-size:0.75rem; color:var(--text-muted);">${app.email}</div>
-            </td>
-            <td>${app.preferredCourse}</td>
-            <td>${app.secondarySchoolGPA}%</td>
-            <td><span class="status-badge status-${app.status}">${app.status}</span></td>
-            <td><strong style="color:${app.paymentStatus === 'Paid' ? 'var(--success)' : 'var(--text-muted)'}">${app.paymentStatus}</strong></td>
-            <td>
-              <button class="btn btn-secondary btn-sm" onclick="openEvaluationModal('${app.email}')" style="padding: 6px 12px; gap:4px;">
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
-                Evaluate
-              </button>
-            </td>
-          </tr>
-        `;
-      });
-    }
-
-    function openEvaluationModal(email) {
-      evaluatingEmail = email;
-      const app = applications.find(a => a.email.toLowerCase() === email.toLowerCase());
-      
-      if (app) {
-        document.getElementById('eval-name').textContent = app.fullName;
-        document.getElementById('eval-email').textContent = app.email;
-        document.getElementById('eval-course').textContent = app.preferredCourse;
-        document.getElementById('eval-gpa').textContent = app.secondarySchoolGPA + '%';
-        document.getElementById('eval-files').textContent = app.documents.join(', ');
-        document.getElementById('eval-comments').value = app.comments || '';
-        document.getElementById('evaluation-modal').classList.add('active');
-      }
-    }
-
-    function closeEvaluationModal() {
-      document.getElementById('evaluation-modal').classList.remove('active');
-      evaluatingEmail = null;
-    }
-
-    function updateStatus(newStatus) {
-      if (!evaluatingEmail) return;
-
-      const app = applications.find(a => a.email.toLowerCase() === evaluatingEmail.toLowerCase());
-      if (app) {
-        app.status = newStatus;
-        app.comments = document.getElementById('eval-comments').value || `Status marked as: ${newStatus}`;
-        localStorage.setItem('edugate_applications', JSON.stringify(applications));
-      }
-
-      closeEvaluationModal();
-      renderAdminDashboard();
-    }
-  </script>
 </body>
 </html>
