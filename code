@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Student Admission Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- React + ReactDOM (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
+<!-- Babel lets us write JSX directly in the browser, no build step needed -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+
+<style>
+  /* -------------------- CSS -------------------- */
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f4f8;
+    color: #1f2937;
+  }
+
+  /* ---------- Navbar ---------- */
+  .navbar {
+    background: #1d4ed8;
+    color: white;
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .navbar .brand {
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .navbar .nav-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: #dbeafe;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .nav-btn:hover { background: rgba(255,255,255,0.12); }
+
+  .nav-btn.active {
+    background: white;
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+
+  .nav-btn.logout {
+    color: #fecaca;
+  }
+
+  /* ---------- Layout ---------- */
+  .container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+
+  .center-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    padding: 20px;
+  }
+
+  .auth-card {
+    background: white;
+    border-radius: 12px;
+    padding: 35px 30px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .auth-card h2 {
+    margin-top: 0;
+    color: #1d4ed8;
+    text-align: center;
+  }
+
+  .auth-sub {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+  }
+
+  .card h2 {
+    margin-top: 0;
+    color: #1d4ed8;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 10px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .full-width { grid-column: 1 / -1; }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+  }
+
+  .error-text {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .btn {
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .btn:hover { background: #1e40af; }
+
+  .btn-danger {
+    background: #dc2626;
+    padding: 6px 12px;
+    font-size: 13px;
+    width: auto;
+  }
+
+  .btn-danger:hover { background: #b91c1c; }
+
+  .switch-text {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 16px;
+    color: #475569;
+  }
+
+  .switch-text a {
+    color: #1d4ed8;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+  }
+
+  th { background: #f1f5f9; color: #334155; }
+
+  .empty-msg {
+    text-align: center;
+    color: #94a3b8;
+    padding: 20px;
+  }
+
+  .badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .success-banner {
+    background: #dcfce7;
+    color: #166534;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+  }
+
+  .error-banner {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .stat-box {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .stat-box .num {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1d4ed8;
+  }
+
+  .stat-box .label {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+  /* -------------------- React App -------------------- */
+  const { useState } = React;
+
+  const emptyStudentForm = {
+    name: "", email: "", phone: "", course: "", dob: "", address: ""
+  };
+
+  const emptySignupForm = {
+    name: "", email: "", password: "", confirmPassword: ""
+  };
+
+  const emptyLoginForm = { email: "", password: "" };
+
+  /* ============== LOGIN PAGE ============== */
+  function LoginPage({ users, onLogin, goToSignup }) {
+    const [form, setForm] = useState(emptyLoginForm);
+    const [error, setError] = useState("");
+
+    function handleChange(e) {
+      setForm({ ...form, [e.target.name]: e.target.value });
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const match = users.find(
+        (u) => u.email === form.email && u.password === form.password
+      );
+      if (!match) {
+        setError("Invalid email or password. Please try again or sign up.");
+        return;
+      }
+      setError("");
+      onLogin(match);
+    }
+
+    return (
+      <div className="center-screen">
+        <div className="auth-card">
+          <h2>🎓 Welcome Back</h2>
+          <div className="auth-sub">Login to access the Admission Portal</div>
+
+          {error && <div className="error-banner">{error}</div>}
+
+          <form onSubmit={handleSubmit}>
+            <label>Email Address</label>
+            <input type="text" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" />
+
+            <label style={{ marginTop: "12px" }}>Password</label>
+            <input type="password" name="password" value={form.password} onChange={handleChange} placeholder="••••••••" />
+
+            <button type="submit" className="btn">Login</button>
+          </form>
+
+          <div className="switch-text">
+            Don't have an account? <a onClick={goToSignup}>Sign up</a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ============== SIGNUP PAGE ============== */
+  function SignupPage({ users, onSignup, goToLogin }) {
+    const [form, setForm] = useState(emptySignupForm);
+    const [errors, setErrors] = useState({});
+
+    function handleChange(e) {
+      setForm({ ...form, [e.target.name]: e.target.value });
+    }
+
+    function validate() {
+      const newErrors = {};
+      if (!form.name.trim()) newErrors.name = "Name is required";
+      if (!form.email.trim()) {
+        newErrors.email = "Email is required";
+      } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+        newErrors.email = "Enter a valid email";
+      } else if (users.find((u) => u.email === form.email)) {
+        newErrors.email = "An account with this email already exists";
+      }
+      if (!form.password) {
+        newErrors.password = "Password is required";
+      } else if (form.password.length < 4) {
+        newErrors.password = "Password must be at least 4 characters";
+      }
+      if (form.confirmPassword !== form.password) {
+        newErrors.confirmPassword = "Passwords do not match";
+      }
+      setErrors(newErrors);
+      return Object.keys(newErrors).length === 0;
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      if (!validate()) return;
+      onSignup({ name: form.name, email: form.email, password: form.password });
+    }
+
+    return (
+      <div className="center-screen">
+        <div className="auth-card">
+          <h2>📝 Create Account</h2>
+          <div className="auth-sub">Sign up to start managing admissions</div>
+
+          <form onSubmit={handleSubmit}>
+            <label>Full Name</label>
+            <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="e.g. Priya Sharma" />
+            {errors.name && <div className="error-text">{errors.name}</div>}
+
+            <label style={{ marginTop: "12px" }}>Email Address</label>
+            <input type="text" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" />
+            {errors.email && <div className="error-text">{errors.email}</div>}
+
+            <label style={{ marginTop: "12px" }}>Password</label>
+            <input type="password" name="password" value={form.password} onChange={handleChange} placeholder="At least 4 characters" />
+            {errors.password && <div className="error-text">{errors.password}</div>}
+
+            <label style={{ marginTop: "12px" }}>Confirm Password</label>
+            <input type="password" name="confirmPassword" value={form.confirmPassword} onChange={handleChange} placeholder="Re-enter password" />
+            {errors.confirmPassword && <div className="error-text">{errors.confirmPassword}</div>}
+
+            <button type="submit" className="btn">Sign Up</button>
+          </form>
+
+          <div className="switch-text">
+            Already have an account? <a onClick={goToLogin}>Login</a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ============== NAVBAR (shown after login) ============== */
+  function Navbar({ activeTab, setActiveTab, currentUser, onLogout }) {
+    const tabs = [
+      { key: "dashboard", label: "Dashboard" },
+      { key: "admission", label: "New Admission" },
+      { key: "students", label: "Students" },
+      { key: "about", label: "About" }
+    ];
+
+    return (
+      <div className="navbar">
+        <div className="brand">🎓 Admission Portal</div>
+        <div className="nav-links">
+          {tabs.map((t) => (
+            <button
+              key={t.key}
+              className={"nav-btn" + (activeTab === t.key ? " active" : "")}
+              onClick={() => setActiveTab(t.key)}
+            >
+              {t.label}
+            </button>
+          ))}
+          <button className="nav-btn logout" onClick={onLogout}>
+            Logout ({currentUser.name})
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  /* ============== DASHBOARD TAB ============== */
+  function Dashboard({ students, currentUser }) {
+    const courses = {};
+    students.forEach((s) => {
+      courses[s.course] = (courses[s.course] || 0) + 1;
+    });
+    const topCourse = Object.keys(courses).sort((a, b) => courses[b] - courses[a])[0];
+
+    return (
+      <div className="card">
+        <h2>Welcome, {currentUser.name} 👋</h2>
+        <div className="stats-grid">
+          <div className="stat-box">
+            <div className="num">{students.length}</div>
+            <div className="label">Total Admissions</div>
+          </div>
+          <div className="stat-box">
+            <div className="num">{Object.keys(courses).length}</div>
+            <div className="label">Courses Applied For</div>
+          </div>
+          <div className="stat-box">
+            <div className="num">{topCourse || "—"}</div>
+            <div className="label">Most Popular Course</div>
+          </div>
+        </div>
+        <p style={{ color: "#64748b" }}>
+          Use the <b>New Admission</b> tab to register a student, and the <b>Students</b> tab to view or remove existing records.
+        </p>
+      </div>
+    );
+  }
+
+  /* ============== NEW ADMISSION TAB ============== */
+  function AdmissionForm({ onAdd }) {
+    const [form, setForm] = useState(emptyStudentForm);
+    const [errors, setErrors] = useState({});
+    const [showSuccess, setShowSuccess] = useState(false);
+
+    function handleChange(e) {
+      setForm({ ...form, [e.target.name]: e.target.value });
+    }
+
+    function validate() {
+      const newErrors = {};
+      if (!form.name.trim()) newErrors.name = "Name is required";
+      if (!form.email.trim()) {
+        newErrors.email = "Email is required";
+      } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+        newErrors.email = "Enter a valid email";
+      }
+      if (!form.phone.trim()) {
+        newErrors.phone = "Phone number is required";
+      } else if (!/^\d{10}$/.test(form.phone)) {
+        newErrors.phone = "Enter a valid 10-digit phone number";
+      }
+      if (!form.course) newErrors.course = "Please select a course";
+      if (!form.dob) newErrors.dob = "Date of birth is required";
+      setErrors(newErrors);
+      return Object.keys(newErrors).length === 0;
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      if (!validate()) return;
+      onAdd({ id: Date.now(), ...form });
+      setForm(emptyStudentForm);
+      setErrors({});
+      setShowSuccess(true);
+      setTimeout(() => setShowSuccess(false), 2500);
+    }
+
+    return (
+      <div className="card">
+        <h2>New Admission Form</h2>
+        {showSuccess && <div className="success-banner">✅ Student admitted successfully!</div>}
+
+        <form onSubmit={handleSubmit}>
+          <div className="form-grid">
+            <div>
+              <label>Full Name</label>
+              <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="e.g. Priya Sharma" />
+              {errors.name && <div className="error-text">{errors.name}</div>}
+            </div>
+
+            <div>
+              <label>Email Address</label>
+              <input type="text" name="email" value={form.email} onChange={handleChange} placeholder="e.g. priya@example.com" />
+              {errors.email && <div className="error-text">{errors.email}</div>}
+            </div>
+
+            <div>
+              <label>Phone Number</label>
+              <input type="text" name="phone" value={form.phone} onChange={handleChange} placeholder="10-digit number" />
+              {errors.phone && <div className="error-text">{errors.phone}</div>}
+            </div>
+
+            <div>
+              <label>Date of Birth</label>
+              <input type="date" name="dob" value={form.dob} onChange={handleChange} />
+              {errors.dob && <div className="error-text">{errors.dob}</div>}
+            </div>
+
+            <div>
+              <label>Course Applying For</label>
+              <select name="course" value={form.course} onChange={handleChange}>
+                <option value="">-- Select a course --</option>
+                <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+                <option value="B.Tech Mechanical">B.Tech Mechanical</option>
+                <option value="BBA">BBA</option>
+                <option value="BCA">BCA</option>
+                <option value="B.Sc Mathematics">B.Sc Mathematics</option>
+              </select>
+              {errors.course && <div className="error-text">{errors.course}</div>}
+            </div>
+
+            <div className="full-width">
+              <label>Address (optional)</label>
+              <input type="text" name="address" value={form.address} onChange={handleChange} placeholder="House no, street, city" />
+            </div>
+          </div>
+
+          <button type="submit" className="btn" style={{ width: "auto" }}>Submit Application</button>
+        </form>
+      </div>
+    );
+  }
+
+  /* ============== STUDENTS LIST TAB ============== */
+  function StudentsList({ students, onDelete }) {
+    return (
+      <div className="card">
+        <h2>Admitted Students <span className="badge">{students.length}</span></h2>
+
+        {students.length === 0 ? (
+          <div className="empty-msg">No students admitted yet. Go to "New Admission" to add one.</div>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>DOB</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {students.map((s) => (
+                <tr key={s.id}>
+                  <td>{s.name}</td>
+                  <td>{s.email}</td>
+                  <td>{s.phone}</td>
+                  <td>{s.course}</td>
+                  <td>{s.dob}</td>
+                  <td>
+                    <button className="btn btn-danger" onClick={() => onDelete(s.id)}>Remove</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    );
+  }
+
+  /* ============== ABOUT TAB ============== */
+  function About() {
+    return (
+      <div className="card">
+        <h2>About This Portal</h2>
+        <p>
+          This Student Admission Portal is a simple demo project built using
+          <b> HTML, CSS, JavaScript and React</b>. It lets staff create an
+          account, log in, register new student admissions, and manage the
+          list of admitted students.
+        </p>
+        <p style={{ color: "#64748b" }}>
+          Note: This is a front-end only demo — data is stored in memory and
+          will reset when you refresh the page. Connect it to a real backend
+          (like Node.js + a database) to make it permanent.
+        </p>
+      </div>
+    );
+  }
+
+  /* ============== HOME PAGE (post-login shell) ============== */
+  function HomePage({ currentUser, onLogout }) {
+    const [activeTab, setActiveTab] = useState("dashboard");
+    const [students, setStudents] = useState([]);
+
+    function handleAddStudent(student) {
+      setStudents([student, ...students]);
+    }
+
+    function handleDeleteStudent(id) {
+      setStudents(students.filter((s) => s.id !== id));
+    }
+
+    return (
+      <div>
+        <Navbar
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          currentUser={currentUser}
+          onLogout={onLogout}
+        />
+        <div className="container">
+          {activeTab === "dashboard" && <Dashboard students={students} currentUser={currentUser} />}
+          {activeTab === "admission" && <AdmissionForm onAdd={handleAddStudent} />}
+          {activeTab === "students" && <StudentsList students={students} onDelete={handleDeleteStudent} />}
+          {activeTab === "about" && <About />}
+        </div>
+      </div>
+    );
+  }
+
+  /* ============== ROOT APP (handles page switching) ============== */
+  function App() {
+    // page can be "login", "signup", or "home"
+    const [page, setPage] = useState("login");
+
+    // demo account so you can log in immediately: demo@example.com / 1234
+    const [users, setUsers] = useState([
+      { name: "Demo User", email: "demo@example.com", password: "1234" }
+    ]);
+
+    const [currentUser, setCurrentUser] = useState(null);
+
+    function handleSignup(newUser) {
+      setUsers([...users, newUser]);
+      setPage("login");
+    }
+
+    function handleLogin(user) {
+      setCurrentUser(user);
+      setPage("home");
+    }
+
+    function handleLogout() {
+      setCurrentUser(null);
+      setPage("login");
+    }
+
+    if (page === "login") {
+      return <LoginPage users={users} onLogin={handleLogin} goToSignup={() => setPage("signup")} />;
+    }
+    if (page === "signup") {
+      return <SignupPage users={users} onSignup={handleSignup} goToLogin={() => setPage("login")} />;
+    }
+    return <HomePage currentUser={currentUser} onLogout={handleLogout} />;
+  }
+
+  const root = ReactDOM.createRoot(document.getElementById("root"));
+  root.render(<App />);
+</script>
+
+</body>
+</html>
